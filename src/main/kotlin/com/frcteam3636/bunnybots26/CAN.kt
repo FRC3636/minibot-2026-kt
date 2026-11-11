@@ -24,9 +24,10 @@ enum class CTREDeviceId(val num: Int, val bus: CANBus) {
     FrontRightTurningEncoder(12, canivoreBus),
 
     PigeonGyro(20, canivoreBus),
+}
 
-    IntakeMotor(22, canivoreBus),
-    IntakePivotEncoder(43, canivoreBus),
+enum class REVMotorController(val num: Int) {
+    ElevatorMotor(333)
 }
 
 fun CANcoder(id: CTREDeviceId) = CANcoder(id.num, id.bus)
