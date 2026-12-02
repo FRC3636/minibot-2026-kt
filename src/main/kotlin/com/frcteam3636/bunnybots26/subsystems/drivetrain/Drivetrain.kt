@@ -10,7 +10,6 @@ import com.revrobotics.spark.SparkLowLevel.MotorType.kBrushless
 import com.revrobotics.spark.config.SparkBaseConfig
 import edu.wpi.first.wpilibj2.command.Subsystem
 import com.frcteam3636.bunnybots26.Constants
-import com.frcteam3636.bunnybots26.subsystems.intake.LoggedIntakeInputs
 import com.frcteam3636.bunnybots26.utils.math.millimeters
 import com.frcteam3636.bunnybots26.utils.math.rotations
 import com.frcteam3636.bunnybots26.utils.math.rotationsPerSecond
@@ -33,7 +32,7 @@ import kotlin.math.*
 val WHEEL_RADIUS = 75.millimeters
 
 @Logged
-open class IntakeInputs {
+open class DrivetrainInputs {
     var topLeftMotorVelocity = 0.rotationsPerSecond
     var topLeftMotorPosition = 0.rotations
     var bottomLeftMotorVelocity = 0.rotationsPerSecond
@@ -49,7 +48,7 @@ open class IntakeInputs {
 
 
 object Drivetrain : Subsystem {
-    var inputs = LoggedIntakeInputs()
+    var inputs = LoggedDrivetrainInputs()
 
     val leftConfig = SparkMaxConfig().apply {
         SparkMaxConfig().apply {
